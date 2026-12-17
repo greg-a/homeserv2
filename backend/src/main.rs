@@ -27,7 +27,7 @@ fn env_or(key: &str, default: &str) -> String {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let data_dir = PathBuf::from(env_or("DATA_DIR", "data"));
     let static_dir = PathBuf::from(env_or("STATIC_DIR", "../frontend/dist"));
-    let addr = env_or("BIND_ADDR", "127.0.0.1:8080");
+    let addr = env_or("BIND_ADDR", "0.0.0.0:8080");
 
     std::fs::create_dir_all(&data_dir)?;
     let state = AppState {

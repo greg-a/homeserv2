@@ -39,7 +39,7 @@ cd frontend && npm install && npm run build
 cd backend && cargo run --release
 ```
 
-Open http://127.0.0.1:8080 — the backend serves the built UI from `../frontend/dist`.
+Open http://127.0.0.1:8080 on this computer, or http://<this-computer's-LAN-IP>:8080 from your phone or another device on the same network. The backend serves the built UI from `../frontend/dist`.
 
 **Development (hot reload):** run `cargo run` in `backend/` and `npm run dev` in `frontend/`, then open http://localhost:5173 (Vite proxies `/api` to :8080).
 
@@ -48,10 +48,10 @@ Open http://127.0.0.1:8080 — the backend serves the built UI from `../frontend
 | Variable     | Default            | Meaning                         |
 |--------------|--------------------|---------------------------------|
 | `DATA_DIR`   | `data`             | Where the DB and files are kept |
-| `BIND_ADDR`  | `127.0.0.1:8080`   | Listen address (`0.0.0.0:8080` to expose on your LAN) |
+| `BIND_ADDR`  | `0.0.0.0:8080`     | Listen address (all interfaces, so it's reachable on your LAN; use `127.0.0.1:8080` for this computer only) |
 | `STATIC_DIR` | `../frontend/dist` | Built frontend to serve         |
 
-Max upload size is 2 GiB per file (`MAX_UPLOAD_BYTES` in `main.rs`). There is no authentication, so keep it on localhost or a trusted network.
+Max upload size is 2 GiB per file (`MAX_UPLOAD_BYTES` in `main.rs`). There is no authentication: anyone on your network can view, upload and delete files, so only run it on a network you trust.
 
 ## API
 

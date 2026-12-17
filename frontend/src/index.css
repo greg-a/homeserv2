@@ -127,6 +127,11 @@ button { font: inherit; color: inherit; }
   position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; opacity: 0; transition: opacity 0.1s;
 }
 .card:hover .hover-actions, .card:focus-within .hover-actions { opacity: 1; }
+/* Touch screens have no hover: always show the buttons. */
+@media (hover: none) {
+  .hover-actions { opacity: 1; }
+  .card .hover-actions a, .card .hover-actions button { width: 34px; height: 34px; }
+}
 .hover-actions a, .hover-actions button {
   display: flex; align-items: center; justify-content: center; width: 28px; height: 28px;
   border-radius: 6px; border: 0; cursor: pointer; text-decoration: none;
